@@ -178,6 +178,7 @@ final class RedirectManager implements RedirectManagerInterface
         $this->addLogEntry($rule, $requestUri, $toUrl);
 
         header(self::$headers[$statusCode], true, $statusCode);
+        header('Redirect-By: Winter.Redirect');
         header('X-Redirect-By: Winter.Redirect');
         header('X-Redirect-Id: ' . $rule->getId());
         header('Cache-Control: no-store');
